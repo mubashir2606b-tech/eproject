@@ -314,12 +314,28 @@ document.addEventListener("DOMContentLoaded", () => {
             return res.json();
         })
         .then((data) => {
-            // 1. Meta
+            // 1. Meta & Favicon
             if (data.meta?.title) document.title = data.meta.title;
+            if (data.meta?.favicon) {
+                let favicon = document.querySelector("link[rel='icon']");
+                if (!favicon) {
+                    favicon = document.createElement("link");
+                    favicon.rel = "icon";
+                    favicon.type = "image/png";
+                    document.head.appendChild(favicon);
+                }
+                favicon.href = data.meta.favicon;
+            }
 
-            // 2. Navbar
+            // 2. Navbar (Single-line Logo + Links)
             const logo = document.querySelector(".navbar .logo");
-            if (logo) logo.innerHTML = `${data.navbar.logoMain} <span>${data.navbar.logoHighlight}</span>`;
+            if (logo) {
+                if (data.navbar.logoImage) {
+                    logo.innerHTML = `<img src="${data.navbar.logoImage}" alt="${data.navbar.logoAlt || "Alpine Ascent"}" style="height: 38px; width: auto; display: block; object-fit: contain;">`;
+                } else {
+                    logo.innerHTML = `${data.navbar.logoMain} <span>${data.navbar.logoHighlight}</span>`;
+                }
+            }
 
             const navLinks = document.getElementById("navLinks");
             if (navLinks) {
@@ -337,28 +353,93 @@ document.addEventListener("DOMContentLoaded", () => {
             const visitorLabel = document.querySelector(".visitor-box span:last-child");
             if (visitorLabel) visitorLabel.textContent = data.navbar.visitorLabel;
 
-            // 3. Hero
-            const heroSmall = document.querySelector(".hero .small-heading");
-            if (heroSmall) heroSmall.textContent = data.hero.smallHeading;
+            // 3. Hero Slider
+            const heroSection = document.getElementById("home");
+            const slides = data.hero?.slides || [];
+            if (heroSection && slides.length > 0) {
+                let currentSlide = 0;
+                heroSection.style.transition = "background-image 0.7s ease-in-out";
+                heroSection.style.backgroundSize = "cover";
+                heroSection.style.backgroundPosition = "center";
 
-            const heroH1 = document.querySelector(".hero h1");
-            if (heroH1) heroH1.innerHTML = `${data.hero.titleLine1}<br><span>${data.hero.titleHighlight}</span><br>${data.hero.titleLine3}`;
+                // Add Slider Arrows & Dots without changing existing hero structure
+                const controlsWrap = document.createElement("div");
+                controlsWrap.className = "hero-slider-controls";
+                controlsWrap.style.cssText = "position:absolute; right:40px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:10px; z-index:5;";
 
-            const heroDesc = document.querySelector(".hero-content > p:not(.small-heading)");
-            if (heroDesc) heroDesc.textContent = data.hero.description;
+                const prevBtn = document.createElement("button");
+                prevBtn.innerHTML = "&#8593;";
+                prevBtn.title = "Previous Slide";
+                prevBtn.style.cssText = "width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,0.4); background:rgba(11,25,44,0.6); color:#fff; cursor:pointer; font-size:16px;";
 
-            const heroBtns = document.querySelectorAll(".hero-buttons a");
-            if (heroBtns.length >= 2) {
-                heroBtns[0].textContent = data.hero.primaryBtn.text;
-                heroBtns[0].href = data.hero.primaryBtn.href;
-                heroBtns[1].textContent = data.hero.secondaryBtn.text;
-                heroBtns[1].href = data.hero.secondaryBtn.href;
-            }
+                const nextBtn = document.createElement("button");
+                nextBtn.innerHTML = "&#8595;";
+                nextBtn.title = "Next Slide";
+                nextBtn.style.cssText = "width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,0.4); background:rgba(11,25,44,0.6); color:#fff; cursor:pointer; font-size:16px;";
 
-            const heroBottomSpans = document.querySelectorAll(".hero-bottom span");
-            if (heroBottomSpans.length >= 2) {
-                heroBottomSpans[0].textContent = data.hero.bottomLeft;
-                heroBottomSpans[1].textContent = data.hero.bottomRight;
+                controlsWrap.appendChild(prevBtn);
+                controlsWrap.appendChild(nextBtn);
+                heroSection.style.position = "relative";
+                heroSection.appendChild(controlsWrap);
+
+                const renderSlide = (index) => {
+                    const s = slides[index];
+                    if (s.backgroundImage) {
+                        heroSection.style.backgroundImage = `linear-gradient(rgba(11, 25, 44, 0.58), rgba(11, 25, 44, 0.72)), url('${s.backgroundImage}')`;
+                    }
+
+                    const heroSmall = heroSection.querySelector(".small-heading");
+                    if (heroSmall) heroSmall.textContent = s.smallHeading;
+
+                    const heroH1 = heroSection.querySelector("h1");
+                    if (heroH1) heroH1.innerHTML = `${s.titleLine1}<br><span>${s.titleHighlight}</span><br>${s.titleLine3}`;
+
+                    const heroDesc = heroSection.querySelector(".hero-content > p:not(.small-heading)");
+                    if (heroDesc) heroDesc.textContent = s.description;
+
+                    const heroBtns = heroSection.querySelectorAll(".hero-buttons a");
+                    if (heroBtns.length >= 2) {
+                        heroBtns[0].textContent = s.primaryBtn.text;
+                        heroBtns[0].href = s.primaryBtn.href;
+                        heroBtns[1].textContent = s.secondaryBtn.text;
+                        heroBtns[1].href = s.secondaryBtn.href;
+                    }
+
+                    const heroBottomSpans = heroSection.querySelectorAll(".hero-bottom span");
+                    if (heroBottomSpans.length >= 2) {
+                        heroBottomSpans[0].textContent = s.bottomLeft;
+                        heroBottomSpans[1].textContent = s.bottomRight || `${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+                    }
+                };
+
+                renderSlide(currentSlide);
+
+                const nextSlide = () => {
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    renderSlide(currentSlide);
+                };
+
+                const prevSlide = () => {
+                    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                    renderSlide(currentSlide);
+                };
+
+                let sliderTimer = setInterval(nextSlide, data.hero.autoPlayInterval || 5000);
+
+                const resetTimer = () => {
+                    clearInterval(sliderTimer);
+                    sliderTimer = setInterval(nextSlide, data.hero.autoPlayInterval || 5000);
+                };
+
+                nextBtn.addEventListener("click", () => {
+                    nextSlide();
+                    resetTimer();
+                });
+
+                prevBtn.addEventListener("click", () => {
+                    prevSlide();
+                    resetTimer();
+                });
             }
 
             // 4. About
@@ -532,7 +613,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // 13. Footer
             const footerLogo = document.querySelector(".footer-about h2");
-            if (footerLogo) footerLogo.innerHTML = `${data.footer.about.logoMain} <span>${data.footer.about.logoHighlight}</span>`;
+            if (footerLogo) {
+                if (data.footer.about.logoImage) {
+                    footerLogo.innerHTML = `<img src="${data.footer.about.logoImage}" alt="Alpine Ascent" style="height: 44px; width: auto; display: block; margin-bottom: 12px;">`;
+                } else {
+                    footerLogo.innerHTML = `${data.footer.about.logoMain} <span>${data.footer.about.logoHighlight}</span>`;
+                }
+            }
             const footerAboutP = document.querySelector(".footer-about p");
             if (footerAboutP) footerAboutP.textContent = data.footer.about.description;
 

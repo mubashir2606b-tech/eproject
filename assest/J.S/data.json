@@ -1,8 +1,11 @@
 {
   "meta": {
-    "title": "Alpine Ascents | Mountain Adventure"
+    "title": "Alpine Ascents | Mountain Adventure",
+    "favicon": "./assest/images/favicon.png"
   },
   "navbar": {
+    "logoImage": "./assest/images/logo.png",
+    "logoAlt": "Alpine Ascent Logo",
     "logoMain": "ALPINE",
     "logoHighlight": "ASCENT",
     "links": [
@@ -18,15 +21,81 @@
     "visitorLabel": "Visitors"
   },
   "hero": {
-    "smallHeading": "WELCOME TO ALPINE ASCENT",
-    "titleLine1": "EXPLORE THE",
-    "titleHighlight": "WORLD OF",
-    "titleLine3": "MOUNTAINS",
-    "description": "Discover amazing mountains, explore new adventures and experience the beauty of nature.",
-    "primaryBtn": { "text": "Explore Mountains", "href": "#gallery" },
-    "secondaryBtn": { "text": "Learn More", "href": "#about" },
-    "bottomLeft": "ADVENTURE IS WAITING FOR YOU",
-    "bottomRight": "01 / 06"
+    "autoPlayInterval": 5000,
+    "slides": [
+      {
+        "backgroundImage": "./assest/image/img1.avif",
+        "smallHeading": "WELCOME TO ALPINE ASCENT",
+        "titleLine1": "EXPLORE THE",
+        "titleHighlight": "WORLD OF",
+        "titleLine3": "MOUNTAINS",
+        "description": "Discover amazing mountains, explore new adventures and experience the beauty of nature.",
+        "primaryBtn": { "text": "Explore Mountains", "href": "#gallery" },
+        "secondaryBtn": { "text": "Learn More", "href": "#about" },
+        "bottomLeft": "ADVENTURE IS WAITING FOR YOU",
+        "bottomRight": "01 / 06"
+      },
+      {
+        "backgroundImage": "./assest/image/img2.avif",
+        "smallHeading": "CONQUER NEW HEIGHTS",
+        "titleLine1": "REACH THE",
+        "titleHighlight": "HIGHEST",
+        "titleLine3": "SUMMITS",
+        "description": "Push your limits on iconic alpine peaks with expert guidance and world-class mountaineering records.",
+        "primaryBtn": { "text": "View Records", "href": "#records" },
+        "secondaryBtn": { "text": "Safety Guide", "href": "#safety" },
+        "bottomLeft": "ELEVATE YOUR JOURNEY",
+        "bottomRight": "02 / 06"
+      },
+      {
+        "backgroundImage": "./assest/image/img3.avif",
+        "smallHeading": "GLOBAL CLIMBING NETWORK",
+        "titleLine1": "JOIN OUR",
+        "titleHighlight": "ALPINE",
+        "titleLine3": "COMMUNITY",
+        "description": "Connect with experienced mountaineers, local climbing clubs, and passionate outdoor explorers.",
+        "primaryBtn": { "text": "Explore Clubs", "href": "#clubs" },
+        "secondaryBtn": { "text": "Join Us", "href": "#contact" },
+        "bottomLeft": "TOGETHER TO THE TOP",
+        "bottomRight": "03 / 06"
+      },
+      {
+        "backgroundImage": "./assest/image/img4.avif",
+        "smallHeading": "UNFORGETTABLE EXPEDITIONS",
+        "titleLine1": "DISCOVER",
+        "titleHighlight": "GLACIAL",
+        "titleLine3": "VALLEYS",
+        "description": "Traverse crystal-clear alpine lakes, rugged ridges, and untouched mountain wilderness.",
+        "primaryBtn": { "text": "Open Gallery", "href": "#gallery" },
+        "secondaryBtn": { "text": "Read Stories", "href": "#stories" },
+        "bottomLeft": "NATURE IN ITS PUREST FORM",
+        "bottomRight": "04 / 06"
+      },
+      {
+        "backgroundImage": "./assest/image/img5.avif",
+        "smallHeading": "REAL CLIMBER TALES",
+        "titleLine1": "STORIES OF",
+        "titleHighlight": "COURAGE &",
+        "titleLine3": "ENDURANCE",
+        "description": "Be inspired by real expeditions, hard-won summits, and journeys beyond human limits.",
+        "primaryBtn": { "text": "Success Stories", "href": "#stories" },
+        "secondaryBtn": { "text": "About Us", "href": "#about" },
+        "bottomLeft": "EVERY PEAK HAS A STORY",
+        "bottomRight": "05 / 06"
+      },
+      {
+        "backgroundImage": "./assest/image/img6.avif",
+        "smallHeading": "PREPARE FOR THE ASCENT",
+        "titleLine1": "CLIMB SMART",
+        "titleHighlight": "STAY SAFE",
+        "titleLine3": "OUTDOORS",
+        "description": "Master essential high-altitude safety guidelines, weather checks, and modern navigation gear.",
+        "primaryBtn": { "text": "Safety Rules", "href": "#safety" },
+        "secondaryBtn": { "text": "Contact Team", "href": "#contact" },
+        "bottomLeft": "SAFETY FIRST ON EVERY TRAIL",
+        "bottomRight": "06 / 06"
+      }
+    ]
   },
   "about": {
     "image": { "src": "./assest/image/img1.avif", "alt": "Mountain view" },
@@ -190,6 +259,7 @@
   },
   "footer": {
     "about": {
+      "logoImage": "./assest/images/logo.png",
       "logoMain": "ALPINE",
       "logoHighlight": "ASCENT",
       "description": "Discover mountains, explore adventures and experience the beauty of nature with us."
