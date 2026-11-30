@@ -4,7 +4,7 @@
     "favicon": "./assest/images/favicon.png"
   },
   "navbar": {
-    "logoImage": "./assest/images/logo.png",
+    "logoImage": "./assest/images/logos.png",
     "logoAlt": "Alpine Ascent Logo",
     "logoMain": "ALPINE",
     "logoHighlight": "ASCENT",
@@ -259,7 +259,7 @@
   },
   "footer": {
     "about": {
-      "logoImage": "./assest/images/logo.png",
+      "logoImage": "./assest/images/logos.png",
       "logoMain": "ALPINE",
       "logoHighlight": "ASCENT",
       "description": "Discover mountains, explore adventures and experience the beauty of nature with us."
