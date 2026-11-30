@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Alpine Ascents | Mountain Adventure",
-    "favicon": "./assest/images/favicon.png"
+    "favicon": "./assest/image/favicon.png"
   },
   "navbar": {
     "logoImage": "./assest/image/main.png",
