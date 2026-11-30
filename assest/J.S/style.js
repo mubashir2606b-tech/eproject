@@ -306,3 +306,373 @@ getUserLocation();
 
 
 
+
+document.addEventListener("DOMContentLoaded", () => {
+    fetch("./assest/J.S/data.json")
+        .then((res) => {
+            if (!res.ok) throw new Error(`HTTP error! Status: ${res.status}`);
+            return res.json();
+        })
+        .then((data) => {
+            // 1. Meta
+            if (data.meta?.title) document.title = data.meta.title;
+
+            // 2. Navbar
+            const logo = document.querySelector(".navbar .logo");
+            if (logo) logo.innerHTML = `${data.navbar.logoMain} <span>${data.navbar.logoHighlight}</span>`;
+
+            const navLinks = document.getElementById("navLinks");
+            if (navLinks) {
+                navLinks.innerHTML = data.navbar.links
+                    .map((link) => `<li><a href="${link.href}" class="${link.active ? "active" : ""}">${link.text}</a></li>`)
+                    .join("");
+            }
+
+            const navBtn = document.querySelector(".navbar .nav-btn");
+            if (navBtn) {
+                navBtn.textContent = data.navbar.ctaButton.text;
+                navBtn.href = data.navbar.ctaButton.href;
+            }
+
+            const visitorLabel = document.querySelector(".visitor-box span:last-child");
+            if (visitorLabel) visitorLabel.textContent = data.navbar.visitorLabel;
+
+            // 3. Hero
+            const heroSmall = document.querySelector(".hero .small-heading");
+            if (heroSmall) heroSmall.textContent = data.hero.smallHeading;
+
+            const heroH1 = document.querySelector(".hero h1");
+            if (heroH1) heroH1.innerHTML = `${data.hero.titleLine1}<br><span>${data.hero.titleHighlight}</span><br>${data.hero.titleLine3}`;
+
+            const heroDesc = document.querySelector(".hero-content > p:not(.small-heading)");
+            if (heroDesc) heroDesc.textContent = data.hero.description;
+
+            const heroBtns = document.querySelectorAll(".hero-buttons a");
+            if (heroBtns.length >= 2) {
+                heroBtns[0].textContent = data.hero.primaryBtn.text;
+                heroBtns[0].href = data.hero.primaryBtn.href;
+                heroBtns[1].textContent = data.hero.secondaryBtn.text;
+                heroBtns[1].href = data.hero.secondaryBtn.href;
+            }
+
+            const heroBottomSpans = document.querySelectorAll(".hero-bottom span");
+            if (heroBottomSpans.length >= 2) {
+                heroBottomSpans[0].textContent = data.hero.bottomLeft;
+                heroBottomSpans[1].textContent = data.hero.bottomRight;
+            }
+
+            // 4. About
+            const aboutImg = document.querySelector("#about .about-image img");
+            if (aboutImg) {
+                aboutImg.src = data.about.image.src;
+                aboutImg.alt = data.about.image.alt;
+            }
+            const aboutSub = document.querySelector("#about .subtitle");
+            if (aboutSub) aboutSub.textContent = data.about.subtitle;
+
+            const aboutH2 = document.querySelector("#about h2");
+            if (aboutH2) aboutH2.innerHTML = `${data.about.titlePrefix} <span>${data.about.titleHighlight}</span>`;
+
+            const aboutDesc = document.querySelector("#about .about-content > p:not(.subtitle)");
+            if (aboutDesc) aboutDesc.textContent = data.about.description;
+
+            const aboutBtn = document.querySelector("#about .btn");
+            if (aboutBtn) {
+                aboutBtn.textContent = data.about.button.text;
+                aboutBtn.href = data.about.button.href;
+            }
+
+            // 5. Records
+            const recSub = document.querySelector("#records .subtitle");
+            if (recSub) recSub.textContent = data.records.subtitle;
+            const recH2 = document.querySelector("#records h2");
+            if (recH2) recH2.textContent = data.records.title;
+            const recDesc = document.querySelector("#records .section-heading > p:last-child");
+            if (recDesc) recDesc.textContent = data.records.description;
+            const recContainer = document.querySelector("#records .card-container");
+            if (recContainer) {
+                recContainer.innerHTML = data.records.cards
+                    .map((card) => `
+                        <div class="card">
+                            <img src="${card.image}" alt="${card.alt}">
+                            <div class="card-content">
+                                <h3>${card.title}</h3>
+                                <p>${card.description}</p>
+                                <a href="${card.linkHref}">${card.linkText}</a>
+                            </div>
+                        </div>`)
+                    .join("");
+            }
+
+            // 6. Clubs
+            const clubSub = document.querySelector("#clubs .subtitle");
+            if (clubSub) clubSub.textContent = data.clubs.subtitle;
+            const clubH2 = document.querySelector("#clubs h2");
+            if (clubH2) clubH2.textContent = data.clubs.title;
+            const clubDesc = document.querySelector("#clubs .section-heading > p:last-child");
+            if (clubDesc) clubDesc.textContent = data.clubs.description;
+            const clubContainer = document.querySelector("#clubs .club-container");
+            if (clubContainer) {
+                clubContainer.innerHTML = data.clubs.items
+                    .map((item) => `
+                        <div class="club-box">
+                            <div class="club-icon">${item.icon}</div>
+                            <h3>${item.title}</h3>
+                            <p>${item.description}</p>
+                        </div>`)
+                    .join("");
+            }
+
+            // 7. Location
+            const locSub = document.querySelector("#locationSection .subtitle");
+            if (locSub) locSub.textContent = data.locationSection.subtitle;
+            const locH2 = document.querySelector("#locationSection h2");
+            if (locH2) locH2.textContent = data.locationSection.title;
+            const locDesc = document.querySelector("#locationSection .location-content > p:nth-of-type(2)");
+            if (locDesc) locDesc.textContent = data.locationSection.description;
+            const locBtn = document.getElementById("locationBtn");
+            if (locBtn) locBtn.textContent = data.locationSection.buttonText;
+            const locRes = document.getElementById("locationResult");
+            if (locRes) locRes.textContent = data.locationSection.defaultResult;
+            const mapFrame = document.getElementById("mapFrame");
+            if (mapFrame) mapFrame.src = data.locationSection.mapSrc;
+
+            // 8. Stories
+            const storySub = document.querySelector("#stories .subtitle");
+            if (storySub) storySub.textContent = data.stories.subtitle;
+            const storyH2 = document.querySelector("#stories h2");
+            if (storyH2) storyH2.textContent = data.stories.title;
+            const storyDesc = document.querySelector("#stories .section-heading > p:last-child");
+            if (storyDesc) storyDesc.textContent = data.stories.description;
+            const storyContainer = document.querySelector("#stories .story-container");
+            if (storyContainer) {
+                storyContainer.innerHTML = data.stories.cards
+                    .map((card) => `
+                        <div class="story-card">
+                            <img src="${card.image}" alt="${card.alt}">
+                            <div class="story-content">
+                                <h3>${card.title}</h3>
+                                <p>${card.description}</p>
+                            </div>
+                        </div>`)
+                    .join("");
+            }
+
+            // 9. Gallery
+            const galSub = document.querySelector("#gallery .subtitle");
+            if (galSub) galSub.textContent = data.gallery.subtitle;
+            const galH2 = document.querySelector("#gallery h2");
+            if (galH2) galH2.textContent = data.gallery.title;
+            const galDesc = document.querySelector("#gallery .section-heading > p:last-child");
+            if (galDesc) galDesc.textContent = data.gallery.description;
+            const galContainer = document.querySelector("#gallery .gallery-container");
+            if (galContainer) {
+                galContainer.innerHTML = data.gallery.images
+                    .map((img) => `<img src="${img.src}" alt="${img.alt}">`)
+                    .join("");
+            }
+
+            // 10. Developments
+            const devSub = document.querySelector("#developments .subtitle");
+            if (devSub) devSub.textContent = data.developments.subtitle;
+            const devH2 = document.querySelector("#developments h2");
+            if (devH2) devH2.textContent = data.developments.title;
+            const devDesc = document.querySelector("#developments .section-heading > p:last-child");
+            if (devDesc) devDesc.textContent = data.developments.description;
+            const devContainer = document.querySelector("#developments .development-container");
+            if (devContainer) {
+                devContainer.innerHTML = data.developments.items
+                    .map((item) => `
+                        <div class="development-box">
+                            <h3>${item.title}</h3>
+                            <p>${item.description}</p>
+                        </div>`)
+                    .join("");
+            }
+
+            // 11. Safety
+            const safeSub = document.querySelector("#safety .subtitle");
+            if (safeSub) safeSub.textContent = data.safety.subtitle;
+            const safeH2 = document.querySelector("#safety h2");
+            if (safeH2) safeH2.textContent = data.safety.title;
+            const safeDesc = document.querySelector("#safety .section-heading > p:last-child");
+            if (safeDesc) safeDesc.textContent = data.safety.description;
+            const safeContainer = document.querySelector("#safety .safety-container");
+            if (safeContainer) {
+                safeContainer.innerHTML = data.safety.items
+                    .map((item) => `
+                        <div class="safety-item">
+                            <span>${item.number}</span>
+                            <div>
+                                <h3>${item.title}</h3>
+                                <p>${item.description}</p>
+                            </div>
+                        </div>`)
+                    .join("");
+            }
+
+            // 12. Contact
+            const conSub = document.querySelector("#contact .subtitle");
+            if (conSub) conSub.textContent = data.contact.subtitle;
+            const conH2 = document.querySelector("#contact h2");
+            if (conH2) conH2.textContent = data.contact.title;
+            const conDesc = document.querySelector("#contact .section-heading > p:last-child");
+            if (conDesc) conDesc.textContent = data.contact.description;
+
+            const contactForm = document.getElementById("contactForm");
+            if (contactForm) {
+                contactForm.querySelector('[name="name"]').placeholder = data.contact.placeholders.name;
+                contactForm.querySelector('[name="email"]').placeholder = data.contact.placeholders.email;
+                contactForm.querySelector('[name="subject"]').placeholder = data.contact.placeholders.subject;
+                contactForm.querySelector('[name="message"]').placeholder = data.contact.placeholders.message;
+                contactForm.querySelector("button").textContent = data.contact.submitButton;
+            }
+            const thankYou = document.getElementById("thankYouMessage");
+            if (thankYou) thankYou.textContent = data.contact.thankYouMessage;
+
+            // 13. Footer
+            const footerLogo = document.querySelector(".footer-about h2");
+            if (footerLogo) footerLogo.innerHTML = `${data.footer.about.logoMain} <span>${data.footer.about.logoHighlight}</span>`;
+            const footerAboutP = document.querySelector(".footer-about p");
+            if (footerAboutP) footerAboutP.textContent = data.footer.about.description;
+
+            const footerCols = document.querySelectorAll(".footer-links");
+            if (footerCols.length >= 2) {
+                footerCols[0].innerHTML =
+                    `<h3>${data.footer.quickLinksTitle}</h3>` +
+                    data.footer.quickLinks.map((l) => `<a href="${l.href}">${l.text}</a>`).join("");
+
+                footerCols[1].innerHTML = `
+                    <h3>${data.footer.contactTitle}</h3>
+                    <p>${data.footer.email}</p>
+                    <p>${data.footer.phone}</p>`;
+            }
+
+            const newsH3 = document.querySelector(".footer-newsletter h3");
+            if (newsH3) newsH3.textContent = data.footer.newsletter.title;
+            const newsP = document.querySelector(".footer-newsletter > p:first-of-type");
+            if (newsP) newsP.textContent = data.footer.newsletter.description;
+            const newsInput = document.querySelector("#newsletterForm input");
+            if (newsInput) newsInput.placeholder = data.footer.newsletter.placeholder;
+            const newsBtn = document.querySelector("#newsletterForm button");
+            if (newsBtn) newsBtn.textContent = data.footer.newsletter.buttonText;
+            const newsMsg = document.getElementById("newsletterMessage");
+            if (newsMsg) newsMsg.textContent = data.footer.newsletter.thankYouMessage;
+            const copyP = document.querySelector(".footer-bottom p");
+            if (copyP) copyP.textContent = data.footer.copyright;
+
+            // 14. Ticker
+            const ticker = document.querySelector(".ticker-marquee");
+            if (ticker) ticker.textContent = data.ticker.marqueeText;
+
+            // 15. Reveal all sections once data is populated
+            document.querySelectorAll(".reveal").forEach((el) => {
+                el.classList.add("active");
+                el.style.opacity = "1";
+                el.style.transform = "translateY(0)";
+            });
+        })
+        .catch((err) => console.error("Error loading JSON data:", err));
+
+    // --- Interactive Features ---
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    if (menuBtn && navLinks) {
+        menuBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+    }
+
+    // Visitor Counter
+    const visitorCountEl = document.getElementById("visitorCount");
+    if (visitorCountEl) {
+        let count = parseInt(localStorage.getItem("alpine_visitor_count") || "1042", 10) + 1;
+        localStorage.setItem("alpine_visitor_count", count);
+        visitorCountEl.textContent = String(count).padStart(6, "0");
+    }
+
+    // Find My Location Button
+    const locationBtn = document.getElementById("locationBtn");
+    const locationResult = document.getElementById("locationResult");
+    const mapFrame = document.getElementById("mapFrame");
+    if (locationBtn && locationResult && mapFrame) {
+        locationBtn.addEventListener("click", () => {
+            if (!navigator.geolocation) {
+                locationResult.textContent = "Geolocation is not supported by your browser.";
+                return;
+            }
+            locationResult.textContent = "Locating...";
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const { latitude, longitude } = pos.coords;
+                    locationResult.textContent = `Latitude: ${latitude.toFixed(4)}, Longitude: ${longitude.toFixed(4)}`;
+                    mapFrame.src = `https://maps.google.com/maps?q=${latitude},${longitude}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+                },
+                () => {
+                    locationResult.textContent = "Unable to retrieve your location. Please allow location access.";
+                }
+            );
+        });
+    }
+
+    // Contact Form Submission
+    const contactForm = document.getElementById("contactForm");
+    const thankYouMessage = document.getElementById("thankYouMessage");
+    if (contactForm && thankYouMessage) {
+        thankYouMessage.style.display = "none";
+        contactForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            thankYouMessage.style.display = "block";
+            contactForm.reset();
+        });
+    }
+
+    // Newsletter Form Submission
+    const newsletterForm = document.getElementById("newsletterForm");
+    const newsletterMessage = document.getElementById("newsletterMessage");
+    if (newsletterForm && newsletterMessage) {
+        newsletterMessage.style.display = "none";
+        newsletterForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            newsletterMessage.style.display = "block";
+            newsletterForm.reset();
+        });
+    }
+
+    // Live Date & Time in Bottom Ticker
+    const dateTimeEl = document.getElementById("dateTime");
+    if (dateTimeEl) {
+        const updateClock = () => {
+            const now = new Date();
+            dateTimeEl.textContent = now.toLocaleString();
+        };
+        updateClock();
+        setInterval(updateClock, 1000);
+    }
+
+    // Ticker Location
+    const tickerLocEl = document.getElementById("location");
+    if (tickerLocEl && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                tickerLocEl.textContent = `${pos.coords.latitude.toFixed(2)}°, ${pos.coords.longitude.toFixed(2)}°`;
+            },
+            () => {
+                tickerLocEl.textContent = "Location Unavailable";
+            }
+        );
+    }
+
+    // Back to Top Button
+    const topBtn = document.getElementById("topBtn");
+    if (topBtn) {
+        window.addEventListener("scroll", () => {
+            topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+        });
+        topBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
+});

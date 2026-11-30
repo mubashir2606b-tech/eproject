@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "title": "Alpine Ascents | Mountain Adventure"
+  },
+  "navbar": {
+    "logoMain": "ALPINE",
+    "logoHighlight": "ASCENT",
+    "links": [
+      { "text": "Home", "href": "#home", "active": true },
+      { "text": "Records", "href": "#records", "active": false },
+      { "text": "Clubs", "href": "#clubs", "active": false },
+      { "text": "Stories", "href": "#stories", "active": false },
+      { "text": "Gallery", "href": "#gallery", "active": false },
+      { "text": "Safety", "href": "#safety", "active": false },
+      { "text": "Contact", "href": "#contact", "active": false }
+    ],
+    "ctaButton": { "text": "Join Us", "href": "#contact" },
+    "visitorLabel": "Visitors"
+  },
+  "hero": {
+    "smallHeading": "WELCOME TO ALPINE ASCENT",
+    "titleLine1": "EXPLORE THE",
+    "titleHighlight": "WORLD OF",
+    "titleLine3": "MOUNTAINS",
+    "description": "Discover amazing mountains, explore new adventures and experience the beauty of nature.",
+    "primaryBtn": { "text": "Explore Mountains", "href": "#gallery" },
+    "secondaryBtn": { "text": "Learn More", "href": "#about" },
+    "bottomLeft": "ADVENTURE IS WAITING FOR YOU",
+    "bottomRight": "01 / 06"
+  },
+  "about": {
+    "image": { "src": "./assest/image/img1.avif", "alt": "Mountain view" },
+    "subtitle": "ABOUT ALPINE ASCENT",
+    "titlePrefix": "Discover The Beauty Of",
+    "titleHighlight": "Mountains",
+    "description": "Alpine Ascent is a platform for mountain lovers, climbers and adventure seekers. Explore beautiful destinations, learn about mountaineering and discover inspiring climbing stories.",
+    "button": { "text": "Discover More", "href": "#records" }
+  },
+  "records": {
+    "subtitle": "OUR ACHIEVEMENTS",
+    "title": "Mountaineering Records",
+    "description": "Amazing achievements from the world of climbing.",
+    "cards": [
+      {
+        "image": "./assest/image/img2.avif",
+        "alt": "Snow mountain",
+        "title": "Mountain Summits",
+        "description": "Explore some of the highest mountain summits in the world.",
+        "linkText": "Read More →",
+        "linkHref": "#gallery"
+      },
+      {
+        "image": "./assest/image/img3.avif",
+        "alt": "Mountain climber",
+        "title": "Climbing Records",
+        "description": "Discover the achievements of professional mountain climbers.",
+        "linkText": "Read More →",
+        "linkHref": "#stories"
+      },
+      {
+        "image": "./assest/image/img4.avif",
+        "alt": "Mountain lake",
+        "title": "Adventure Records",
+        "description": "Learn about incredible adventures and mountain journeys.",
+        "linkText": "Read More →",
+        "linkHref": "#stories"
+      }
+    ]
+  },
+  "clubs": {
+    "subtitle": "JOIN OUR COMMUNITY",
+    "title": "Mountaineering Clubs",
+    "description": "Communities and organizations supporting climbers.",
+    "items": [
+      {
+        "icon": "🏔️",
+        "title": "Mountain Explorers",
+        "description": "Connect with people who love exploring mountains."
+      },
+      {
+        "icon": "🧗",
+        "title": "Climbing Community",
+        "description": "Learn climbing skills and share your experiences."
+      },
+      {
+        "icon": "🌲",
+        "title": "Adventure Club",
+        "description": "Join exciting outdoor activities and adventures."
+      }
+    ]
+  },
+  "locationSection": {
+    "subtitle": "EXPLORE YOUR POSITION",
+    "title": "Find Your Location",
+    "description": "Find your current location on the map.",
+    "buttonText": "Find My Location",
+    "defaultResult": "Click the button to find your current location.",
+    "mapSrc": "https://maps.google.com/maps?q=Karakoram%20Mountains&t=&z=5&ie=UTF8&iwloc=&output=embed"
+  },
+  "stories": {
+    "subtitle": "REAL EXPERIENCES",
+    "title": "Success Stories",
+    "description": "Stories that inspire climbers around the world.",
+    "cards": [
+      {
+        "image": "./assest/image/img5.avif",
+        "alt": "Hiking adventure",
+        "title": "A Journey To The Mountains",
+        "description": "Every mountain journey teaches us courage, patience and confidence."
+      },
+      {
+        "image": "./assest/image/img6.avif",
+        "alt": "Climbing adventure",
+        "title": "Dreams Beyond Limits",
+        "description": "Hard work and determination can make every adventure memorable."
+      }
+    ]
+  },
+  "gallery": {
+    "subtitle": "OUR PHOTO COLLECTION",
+    "title": "Mountain Gallery",
+    "description": "Explore the beauty of the mountains.",
+    "images": [
+      { "src": "./assest/image/img7.avif", "alt": "Mountain" },
+      { "src": "./assest/image/img8.avif", "alt": "Snow mountain" },
+      { "src": "./assest/image/img9.avif", "alt": "Mountain lake" },
+      { "src": "./assest/image/img10.avif", "alt": "Nature" },
+      { "src": "./assest/image/img11.avif", "alt": "Climbing" },
+      { "src": "./assest/image/img12.avif", "alt": "Hiking" }
+    ]
+  },
+  "developments": {
+    "subtitle": "NEW TECHNOLOGY",
+    "title": "Latest Developments",
+    "description": "Technology continues to improve mountaineering.",
+    "items": [
+      {
+        "title": "GPS Navigation",
+        "description": "GPS devices help climbers find routes and track their journeys."
+      },
+      {
+        "title": "Modern Equipment",
+        "description": "Modern climbing equipment helps improve outdoor safety."
+      },
+      {
+        "title": "Weather Forecasting",
+        "description": "Weather updates help climbers prepare for mountain conditions."
+      }
+    ]
+  },
+  "safety": {
+    "subtitle": "STAY SAFE",
+    "title": "Safety Guidelines",
+    "description": "Prepare properly before entering the mountains.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Use Proper Equipment",
+        "description": "Always carry suitable climbing and safety equipment."
+      },
+      {
+        "number": "02",
+        "title": "Check Weather",
+        "description": "Check the weather forecast before starting your journey."
+      },
+      {
+        "number": "03",
+        "title": "Travel With A Team",
+        "description": "Never take unnecessary risks by climbing alone."
+      },
+      {
+        "number": "04",
+        "title": "Follow Expert Advice",
+        "description": "Follow trained guides and established safety procedures."
+      }
+    ]
+  },
+  "contact": {
+    "subtitle": "GET IN TOUCH",
+    "title": "Contact Us",
+    "description": "Have a question? Send us a message.",
+    "placeholders": {
+      "name": "Your Name",
+      "email": "Your Email",
+      "subject": "Subject",
+      "message": "Your Message"
+    },
+    "submitButton": "Send Message",
+    "thankYouMessage": "Thank you! Your message has been received successfully."
+  },
+  "footer": {
+    "about": {
+      "logoMain": "ALPINE",
+      "logoHighlight": "ASCENT",
+      "description": "Discover mountains, explore adventures and experience the beauty of nature with us."
+    },
+    "quickLinksTitle": "Quick Links",
+    "quickLinks": [
+      { "text": "Home", "href": "#home" },
+      { "text": "About", "href": "#about" },
+      { "text": "Records", "href": "#records" },
+      { "text": "Gallery", "href": "#gallery" }
+    ],
+    "contactTitle": "Contact",
+    "email": "Email: info@alpineascent.com",
+    "phone": "Phone: +92 300 1234567",
+    "newsletter": {
+      "title": "Newsletter",
+      "description": "Get the latest mountaineering updates.",
+      "placeholder": "Your email",
+      "buttonText": "Subscribe",
+      "thankYouMessage": "Thank you for subscribing!"
+    },
+    "copyright": "© 2026 Alpine Ascent. All Rights Reserved."
+  },
+  "ticker": {
+    "marqueeText": "🏔️ Welcome to Alpine Ascent | Mountaineering Records, Clubs, Stories & Safety Guidelines | Adventure is waiting for you!"
+  }
+}
